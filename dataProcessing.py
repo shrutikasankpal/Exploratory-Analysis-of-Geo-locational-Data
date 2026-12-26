@@ -18,8 +18,8 @@ os.environ.keys()
 
 def get_locationData(lat,lon,loc):
     #Fetching data form HERE API for IIT Bombay
-    #url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={AIzaSyB_DUJuoR1KiaZBUUsh0tNFn8zxk3h8b3c}'
-    url = f'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={AIzaSyB_DUJuoR1KiaZBUUsh0tNFn8zxk3h8b3c}'
+    #url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={"enter you api key"}'
+    url = f'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={"enter your api key"}'
     data = requests.get(url).json()
     print(data)
     d=json_normalize(data['items'])
@@ -44,19 +44,19 @@ def get_locationData(lat,lon,loc):
         longitude=lng
         
         search_query = 'cafe' #Search for any cafes
-        url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={AIzaSyB_DUJuoR1KiaZBUUsh0tNFn8zxk3h8b3c}'.format(latitude, longitude, radius, search_query)
+        url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={}'.format(latitude, longitude, radius, search_query)
         results = requests.get(url).json()
         venues=json_normalize(results['items'])
         CafeList.append(venues['title'].count())
         
         search_query = 'gym' #Search for any gyms
-        url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={AIzaSyB_DUJuoR1KiaZBUUsh0tNFn8zxk3h8b3c}'.format(latitude, longitude, radius, search_query)
+        url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={"enter your api key"}'.format(latitude, longitude, radius, search_query)
         results = requests.get(url).json()
         venues=json_normalize(results['items'])
         GymList.append(venues['title'].count())
 
         search_query = 'restaurents' #search for supermarkets
-        url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={AIzaSyB_DUJuoR1KiaZBUUsh0tNFn8zxk3h8b3c}'.format(latitude, longitude, radius, search_query)
+        url = 'https://maps.googleapis.com/maps/api/place/nearbysearch/json?location={latitude},{longitude}&radius={radius}&type={type}&key={"enter your api key"}'.format(latitude, longitude, radius, search_query)
         results = requests.get(url).json()
         venues=json_normalize(results['items'])
         ResList.append(venues['title'].count())
